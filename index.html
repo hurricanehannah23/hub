@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hannah's Hub</title>
-<meta name="claude:search" content="A portfolio hub that gathers a set of weather operations dashboards in one place. Visitors see a LinkedIn link, a short impact summary, and a card for each dashboard with a screenshot preview, what it does, the tech behind it, and a button to open it. Dark storm-blue page with a coral accent, like an operations center landing page or project portfolio.">
+<meta name="claude:search" content="A portfolio hub that gathers a set of weather operations dashboards in one place. Visitors see a LinkedIn link, a short impact summary, a before-and-after of five workstations becoming one screen, and a card for each dashboard with a screenshot preview, what it does, the tech behind it, and a button to open it. Dark storm-blue page with a coral accent, like an operations center landing page or project portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -54,6 +54,69 @@ a{color:inherit}
     <div><b id="count">3</b> <span>dashboards built and deployed</span></div>
     <div><b>$12.48M</b> <span>in legacy equipment costs that can now be avoided</span></div>
     <div><b>$200K/yr</b> <span>in maintenance that can be retired</span></div>
+  </div>
+</section>
+
+<style>
+.ba{padding:44px 0 8px}
+.ba h2{font-size:clamp(28px,4vw,38px);margin-bottom:6px}
+.ba .sub{color:var(--mute);margin:0 0 24px}
+.ba-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:stretch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.panel h3{font-size:20px}
+.panel .tag{font:700 13px/1 Archivo,sans-serif;color:var(--mute)}
+.panel.after{border-color:color-mix(in srgb,var(--teal) 55%,transparent)}
+.panel.after .tag{color:light-dark(#11707a,#7fdde3)}
+.desk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:center;align-content:center;flex:1;padding-block:8px}
+.mon{display:flex;flex-direction:column;align-items:center}
+.scr{width:100%;aspect-ratio:4/3;border-radius:5px;background:#13252f;border:3px solid #2b4350;display:grid;place-items:center;position:relative;overflow:hidden}
+.scr i{display:block;width:60%;height:6px;border-radius:3px;background:#3a5664;box-shadow:0 10px 0 #2b4350,0 -10px 0 #2b4350}
+.scr b{position:absolute;top:3px;left:4px;font:700 11px/1 Archivo,sans-serif;color:#9fb3bc}
+.stand{width:14%;height:12px;background:#2b4350}
+.base{width:46%;height:4px;border-radius:2px;background:#2b4350}
+.one{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1}
+.one .scr{border-color:var(--teal);border-width:4px;max-width:340px;aspect-ratio:16/10}
+.one .scr img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.one .stand{width:8%;height:16px;background:var(--teal);opacity:.6}
+.one .base{width:30%;height:5px;background:var(--teal);opacity:.6}
+.panel ul{margin:0;padding-left:18px;font-size:15px}
+.arrow{display:grid;place-items:center;color:var(--acc)}
+.arrow svg{width:44px;height:44px}
+@media(max-width:760px){.ba-row{grid-template-columns:1fr}.arrow svg{transform:rotate(90deg)}.desk{flex:none}.scr i{width:50%;height:4px;box-shadow:0 7px 0 #2b4350,0 -7px 0 #2b4350}}
+</style>
+<section class="ba" aria-labelledby="ba-h">
+  <div class="wrap">
+    <h2 id="ba-h">From five workstations to one screen</h2>
+    <p class="sub">What the Eastern Range Weather Operations Dashboard changed for forecasters on shift.</p>
+    <div class="ba-row">
+      <div class="panel">
+        <span class="tag">Before</span>
+        <h3>5 separate workstations</h3>
+        <div class="desk" aria-hidden="true">
+          <div class="mon"><div class="scr"><b>1</b><i></i></div><div class="stand"></div><div class="base"></div></div>
+          <div class="mon"><div class="scr"><b>2</b><i></i></div><div class="stand"></div><div class="base"></div></div>
+          <div class="mon"><div class="scr"><b>3</b><i></i></div><div class="stand"></div><div class="base"></div></div>
+          <div class="mon"><div class="scr"><b>4</b><i></i></div><div class="stand"></div><div class="base"></div></div>
+          <div class="mon"><div class="scr"><b>5</b><i></i></div><div class="stand"></div><div class="base"></div></div>
+        </div>
+        <ul>
+          <li>Lightning, tower winds, radar and alerts split across five systems</li>
+          <li>Hard to keep constant watch on everything at once</li>
+          <li>Slow to relay information during phone calls</li>
+        </ul>
+      </div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+      <div class="panel after">
+        <span class="tag">After</span>
+        <h3>1 operations dashboard</h3>
+        <div class="one"><div class="scr"><img src="img/ops.jpg" alt="The Eastern Range Weather Operations Dashboard on one screen"></div><div class="stand"></div><div class="base"></div></div>
+        <ul>
+          <li>Lightning, winds, radar and alerts together on one screen</li>
+          <li>Status for every lightning ring and wind tower at a glance</li>
+          <li>Up to $12.48M in legacy equipment costs and $200K/yr in maintenance that can now be avoided across these dashboards</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
