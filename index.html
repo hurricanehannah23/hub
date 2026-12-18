@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hannah's Hub</title>
-<meta name="claude:search" content="A portfolio hub that gathers a set of weather operations dashboards in one place. Visitors see live Zulu and local clocks, a short impact summary, and a card for each dashboard with a screenshot preview, what it does, the tech behind it, and a button to open it. Dark storm-blue page with a coral accent, like an operations center landing page or project portfolio.">
+<meta name="claude:search" content="A portfolio hub that gathers a set of weather operations dashboards in one place. Visitors see a LinkedIn link, a short impact summary, and a card for each dashboard with a screenshot preview, what it does, the tech behind it, and a button to open it. Dark storm-blue page with a coral accent, like an operations center landing page or project portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -25,10 +25,11 @@ a{color:inherit}
 
 .hero h1{font-size:clamp(40px,6vw,60px);font-weight:800}
 .hero p.lede{font-size:18px;color:#b9cdd5;max-width:62ch;margin:14px 0 22px}
-.clocks{display:flex;flex-wrap:wrap;gap:10px}
-.clock{background:#ffffff10;border:1px solid #ffffff1f;border-radius:10px;padding:8px 14px}
-.clock b{display:block;font:600 22px/1.2 Archivo,sans-serif;font-variant-numeric:tabular-nums}
-.clock span{font-size:13px;color:#9fb3bc}
+.clocks{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.li{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:#0a66c2;color:#fff;text-decoration:none;font-weight:600}
+.li:hover{background:#004182}
+.li:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.li svg{width:18px;height:18px}
 </style>
 <header class="hero">
   <div class="wrap">
@@ -36,9 +37,7 @@ a{color:inherit}
       <h1>Hannah's Hub</h1>
       <p class="lede">Operational and administrative dashboards built with frontier AI models to support 24/7 weather operations for range activities and launches across Kennedy Space Center and Cape Canaveral Space Force Station.</p>
       <div class="clocks">
-        <div class="clock"><b id="zulu">--:--Z</b><span>Zulu</span></div>
-        <div class="clock"><b id="local">--:--</b><span>Cape local</span></div>
-        <div class="clock"><b id="jday">---</b><span>Julian day</span></div>
+        <a class="li" href="https://www.linkedin.com/in/hannahgoodsonwx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>Connect on LinkedIn</a>
       </div>
     </div>
   </div>
@@ -98,7 +97,7 @@ footer a{color:#e8f0f3}
 <footer>
   <div class="wrap">
     <span>Built by Hannah · Operations Manager · Program Manager · Atmospheric Scientist</span>
-    <a href="https://github.com/hurricanehannah23">github.com/hurricanehannah23</a>
+    <span><a href="https://www.linkedin.com/in/hannahgoodsonwx">LinkedIn</a> · <a href="https://github.com/hurricanehannah23">GitHub</a></span>
   </div>
 </footer>
 
@@ -141,15 +140,6 @@ footer a{color:#e8f0f3}
     </article>`).join('');
   document.getElementById('count').textContent=dashboards.length;
 
-  const pad=n=>String(n).padStart(2,'0');
-  const tick=()=>{
-    const n=new Date();
-    document.getElementById('zulu').textContent=`${pad(n.getUTCHours())}:${pad(n.getUTCMinutes())}Z`;
-    document.getElementById('local').textContent=n.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false});
-    const s=Date.UTC(n.getUTCFullYear(),0,0);
-    document.getElementById('jday').textContent=String(Math.floor((n-s)/864e5)).padStart(3,'0');
-  };
-  tick();setInterval(tick,15000);
 }
 </script>
 </body>
